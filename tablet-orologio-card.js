@@ -1,7 +1,7 @@
 // tablet-orologio-card: full-screen clock / screensaver card for wall tablets (Fully Kiosk), portrait or landscape.
 // Days One font, big yellow time, date, weather icon, indoor/outdoor temperature, optional guest Wi-Fi QR.
 // Sizes use container queries (cqw/cqh/cqmin). Option `orientation`: auto | vertical | horizontal.
-const VERSION = '1.0.1';
+const VERSION = '1.0.2';
 
 const DEFAULTS = {
   time: 'sensor.time',
@@ -50,8 +50,9 @@ const CSS = `
 .wx img { height: min(28cqh, 56cqw); width: auto; aspect-ratio: 1; filter: drop-shadow(0 0 3cqmin rgba(0,0,0,.6)); }
 .out { font-size: min(14cqw, 6.5cqh); text-shadow: 0 0 40px #000; }
 .day { grid-area: day; text-align: center; display: flex; flex-direction: column; gap: 1cqh; }
-.wd { font-size: min(16cqw, 7.5cqh); opacity: .7; text-shadow: 6px 6px 6px #000; line-height: 1.1; }
-.dt { white-space: nowrap; font-size: min(8cqw, 5.5cqh); opacity: .9; text-shadow: 6px 6px 6px #000; line-height: 1.2; }
+.day, .clock { position: relative; top: .625cqh; } /* vertical: weekday, date and time ~12px lower (1920px) */
+.wd { position: relative; top: 1.302cqh; font-size: min(16cqw, 7.5cqh); opacity: .7; text-shadow: 6px 6px 6px #000; line-height: 1.1; }
+.dt { position: relative; top: .781cqh; white-space: nowrap; font-size: min(8cqw, 5.5cqh); opacity: .9; text-shadow: 6px 6px 6px #000; line-height: 1.2; }
 .clock { grid-area: clock; display: flex; align-items: center; justify-content: center; color: #ffff00;
   font-size: 20cqw; text-shadow: 6px 6px 6px #000; white-space: nowrap; line-height: 1; margin-top: 4.5cqh; }
 .wifi { grid-area: wifi; align-self: start; margin-top: 13cqh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .8cqh; min-height: 0; }
@@ -63,6 +64,7 @@ const CSS = `
 .na { opacity: .4; }
 /* orizzontale: orologio a sinistra, il resto a destra */
 @container (min-aspect-ratio: 5/4) {
+  .o-auto .day, .o-auto .clock, .o-auto .wd, .o-auto .dt { top: 0; }
   .o-auto .shift { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; padding: 4cqh 4cqw;
     grid-template-areas: "clock wx" "clock day" "clock room" "clock wifi"; column-gap: 3cqw; }
   .o-auto .wx img { height: min(24cqh, 14cqw); } .o-auto .out { font-size: min(4.5cqw, 8cqh); }
@@ -78,6 +80,7 @@ const CSS = `
 .o-h .wx { justify-content: flex-end; gap: 1.5cqw; } .o-h .wx img { height: min(7cqw, 12cqh); } .o-h .out { font-size: min(2.8cqw, 5.5cqh); }
 .o-h .room { margin-top: 0; height: auto; justify-content: flex-end; align-self: center; gap: .6cqw; }
 .o-h .room .v { font-size: min(2.8cqw, 5.5cqh); } .o-h .room img { height: min(4cqw, 8cqh); }
+.o-h .day, .o-h .clock, .o-h .wd, .o-h .dt { top: 0; }
 .o-h .clock { margin-top: 0; align-self: start; line-height: .85; }
 .o-h .wifi { position: absolute; right: 22cqw; top: 4cqh; margin-top: 0; }
 .o-h .wifi img { width: min(9cqw, 14cqh); }`;

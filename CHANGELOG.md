@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.2
+- Fix: in vertical/`auto` portrait layout the weekday, date and clock sit a little lower, so tall weather icons (for example fog) no longer cover the weekday. Horizontal layout unchanged.
+
 ## 1.0.1
 - Fix: the card no longer covers the whole screen in the card picker, the card preview, the card editor dialog or dashboard edit mode (it stays inside its box there, so you can configure and save it). Detection: `editMode`, `preview`, and ancestors such as `hui-card-preview`, `hui-card-picker`, `hui-dialog-edit-card`, `ha-dialog`.
 - Full screen can always be closed with `Esc`; `tap_to_exit: true` also closes it with a tap (default off, so wall tablets behave as before).
